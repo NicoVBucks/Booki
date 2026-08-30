@@ -1,0 +1,441 @@
+
+/* 
+* {
+    box-shadow: 0 0 0 3px red inset;
+} */
+
+
+
+/*design général*/
+
+* {
+    font-family: 'Raleway', sans-serif;
+}
+
+.fa-solid {
+    color: var(--main-color);
+}
+
+.neutral-star {
+    color: var(--main-bg-color)
+}
+
+.euro {
+    font-weight: 600;
+}
+
+/*agencement de la page*/
+
+.container {
+    max-width: 1440px; 
+    margin: auto;
+    padding: 20px; 
+    box-sizing: border-box; /*pour un résultat plus propre et centré*/
+}
+
+/*couleurs globales*/
+
+:root {
+    --main-color: #0065FC;
+    --main-bg-color: #F2F2F2;
+    --filter-bg-color: #DEEBFF;
+}
+
+/*header*/
+
+.logo {
+    width: 61px;
+    height: 19px;
+}
+
+header {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding: 0px;
+    margin: 20px 0px 20px 0px;
+    height: 79px;
+}
+
+header nav ul {
+    display: flex;
+    gap: 68px;
+    list-style: none;
+    margin: 10px;
+}
+
+header nav a {
+    color: black;
+    text-decoration: none;
+    border-top: solid transparent;
+    padding: 20px 0 12px;
+}
+
+header nav a:hover {
+    color: var(--main-color);
+    border-top-color: var(--main-color);
+}
+
+
+/*Filtres + barre*/
+
+section.premierbloc {
+    width: 1340px;
+    height: 281px;
+    margin-bottom: 20px;
+}
+
+section h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.centre-ville {
+    font-size: 16px;
+}
+
+/*Barre*/
+
+form {
+    display: flex;
+    width: 377px;
+    height: 49px;
+    margin: 24px 0 24px 0;
+}
+
+form label {
+    display: grid;
+    place-items: center;
+    width: 50px;                
+    height: 49px;
+    background-color: var(--main-bg-color);
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+form label i {
+    font-size: 18px;
+}
+
+form input {
+    border-color: var(--main-bg-color);
+    border-style: solid;
+    border-right: none;
+}
+
+form button {
+    background-color: var(--main-color);
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border: 1px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    width: 132px;
+    height: 49px;
+}
+
+form input::placeholder {   /*:: pour pseudo element*/
+    font-weight: 600;
+    color: black;
+    font-size: 18px;
+    text-align: center;
+}
+
+/*Filtres*/
+
+.filtres p {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.filtres {
+    display: flex;        
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 15px;
+}
+
+.filtres button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: white;
+    border-color: #D9D9D9;
+    border-style: solid;
+    height: 50px;
+    border-radius: 25px;
+    border-width: 2px;
+    padding-top: 4px;
+    padding-right: 19px;
+    padding-bottom: 4px;
+    padding-left: 19px;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.filtres button:hover {
+    background-color: var(--filter-bg-color);
+}
+
+.filtres button i {
+    margin-right: 5px;
+    font-size: 22px;
+}
+
+/*Info*/
+
+.info p img {
+    margin-right: 10px;
+    font-size: 16px;
+    width: 24px;
+    vertical-align: -5px;
+}
+
+/*Hébergements à Marseille*/
+
+.hebergementandpopulaires {
+    width: 1340px;
+    height: 614px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0px;
+    margin-top: auto;
+}
+
+.Marseille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /*1 fraction, 1 fraction, 1 fraction* = aligne autant de carte sur la ligne que de fraction*/
+    background-color: var(--main-bg-color);
+    border-radius: 15px;
+    padding: 30px;
+    gap: 30px;
+}
+
+.Marseille article {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 20px;
+    gap: 4px;
+    width: 250.33px;
+    height: 207.25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.1);  /*décalage, ombre vers le bas, flou*/
+    overflow: hidden; /*oblige la carte à suivre les coins arrondis*/
+}
+
+.photo {
+    display: block; /*occupe toute la largeur par défaut, pas d'espace parasite*/
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-sizing: border-box; /*pour contrôler le width et height et ne pas déborder*/
+    width: 100%;
+    height: 124px;
+    object-fit: cover; /*ajuste l'image à un conteneur fixe en remplissant l'espace*/
+    border: 5px solid #fff;
+}
+
+.Marseille article h3 {
+    margin: 0 0 5px 15px;   /* haut, droite, bas, gauche */
+    font-size: 16px;
+}
+
+.Marseille article p {
+    margin: 0 0 12px 15px;
+    font-size: 14px;
+}
+
+.Marseille article .stars {
+    margin: 0 0 0 15px;
+}
+
+.stars {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    padding-bottom: 12px;
+    width: 14.29px;
+    height: 13.25px;
+}
+
+.afficher button {
+    border-style: none;
+    background-color: var(--main-bg-color);
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+}
+
+/*Les plus populaires*/
+
+.populaires h2 i {
+    font-size: 18px;
+}
+
+.populaires {
+    display: grid;
+    background-color: var(--main-bg-color);
+    border-radius: 15px;
+    padding: 30px;
+    gap: 30px;
+    margin-right: auto;
+    width: 369px;
+}
+
+.cartes2 {
+    display: flex;
+    flex-direction: row;
+    background-color: white;
+    border-radius: 20px;
+    gap: 4px;
+    width: 369px;
+    height: 146px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.1);
+    overflow: hidden; /*oblige la carte à suivre les coins arrondis*/
+}
+
+.photo2 {
+    display: flex;
+    justify-content:flex-start;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-sizing: border-box;
+    width: 123px;
+    height: auto;
+    object-fit: cover;
+    border: 5px solid #fff;
+}
+
+.stars2 {
+    display: flex;
+    flex-direction: row;
+    align-items:end;
+    gap: 2px;
+    padding-bottom: 15px;
+    width: 12px;
+    height: 12px;
+    margin-top: auto;
+}
+
+.texte {
+    display: flex;
+    flex-direction: column;
+}
+
+.populaires h2 {
+    display:flex;
+    align-items:center; 
+    justify-content:space-between;
+}
+
+.populaires h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: black;
+    margin: 10px 0 0 0;       /* haut, droite, bas, gauche */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.populaires p {
+    font-size: 14px;
+    margin: 5px 0 0 0;
+}
+
+
+/*Activités à Marseille*/
+
+section.actimarseille {
+    width: 1340px;
+    height: 559.02px;
+}
+
+section.actimarseille h2 {
+    margin: 60px 0 0 30px;
+}
+
+.cartes {
+    display: flex;
+    gap: 30px;
+    margin: 30px 30px 0 30px;
+    width: 1280px;
+    height: 439px;
+}
+
+.activites {
+    display: flex;
+    flex-direction: column;
+    width: 100%;  
+    max-width: 297.5px; 
+    height: 439px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;   /* l’image suit les coins arrondis */
+    box-shadow: 0 3px 15px rgba(0,0,0,0.10);
+}
+
+.activites img {
+    display: block; /*occupe toute la largeur par défaut*/
+    width: 297.5px;
+    height: 380px;
+    object-fit: cover;
+}
+
+.activites h3 {
+    padding-top: 5px;
+    padding-left: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: black;
+}
+
+/*Footer*/
+
+footer {
+    background-color: var(--main-bg-color);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 1340px;
+    height: 163px;
+}
+
+.sousbloc {
+    width: 446.67px;
+    height: 163px;
+}
+
+.blocfooter {
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+}
+
+.blocfooter a {
+    text-decoration: none;
+    color: black;
+}
+
+.blocfooter ul {
+    list-style: none;
+    padding-left: 10px;
+}
+
+.blocfooter li {
+    font-size: 16px;
+    padding-bottom: 20px;
+}
+
+.blocfooter li.subtitle {
+    font-size: 18px;
+    font-weight: 700;
+}
