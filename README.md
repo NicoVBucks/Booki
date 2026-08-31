@@ -44,6 +44,13 @@ décoratives portent `aria-hidden="true"`, ce qui les retire de l'arbre
 d'accessibilité au lieu de les faire annoncer comme du contenu par un lecteur
 d'écran.
 
+## Limites connues
+
+La page ne contient aucune media query. La mise en page est prévue pour un
+écran large et ne se réagence pas sur mobile, alors que le cahier des charges
+du projet demandait une version responsive. C'est le manque principal de ce
+rendu, laissé tel qu'il a été remis.
+
 ## Consulter le projet
 
 Aucune dépendance, aucune étape de compilation.
